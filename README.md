@@ -1,70 +1,68 @@
-# React + TypeScript + Vite
+# Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The source code of my portfolio website, which presents my projects, services and contact details in three languages.
 
-Currently, two official plugins are available:
+**Status:** builds successfully; not currently deployed
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Projects page of the portfolio](docs/screenshots/projects.jpg)
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Home, projects, services, technologies, about and contact pages
+- Uzbek, Russian and English content
+- Project list with category filters
+- Contact form that sends messages through Formspree
+- Animations that respect the visitor's reduced-motion setting
+- Optional Google Analytics, loaded only when an ID is configured
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+React 19, TypeScript, Tailwind CSS 3, Framer Motion and Vite 7.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Architecture
+
+```text
+src/
+  pages/        one component per page
+  components/   navigation, hero, cards and footer
+  content/      profile details and page content
+  i18n.ts       translations and project entries
+  lib/motion.ts shared animation settings
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Pages are selected from the URL hash (for example `#projects`), so the site works on any static host without rewrite rules.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Getting started
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+You need Node.js 20.19 or newer and npm.
+
+```bash
+git clone https://github.com/LatipovYusuf444/Projects-Portfolio.git
+cd Projects-Portfolio
+npm ci
+npm run dev
 ```
-# Ozimni-saytm
+
+### Environment variables
+
+Copy `.env.example` to `.env.local` and fill in your own values.
+
+| Variable | Required | Description |
+| :-- | :-- | :-- |
+| `VITE_FORMSPREE_ENDPOINT` | For the contact form | Formspree form URL |
+| `VITE_GA_ID` | No | Google Analytics measurement ID |
+
+## Scripts
+
+| Command | Description |
+| :-- | :-- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+
+There are no automated tests.
+
+## My contribution
+
+I made every commit in this repository.
